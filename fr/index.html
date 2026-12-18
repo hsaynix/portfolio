@@ -628,19 +628,20 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>
 <!-- Khammas: smart guide mascot (follows the mouse, knows every section) -->
 <style>
-.khammas{position:fixed;left:0;top:0;z-index:90;width:170px;height:184px;transform:translate3d(-400px,-400px,0);will-change:transform;pointer-events:none}
+.khammas{display:none;position:fixed;left:0;top:0;z-index:90;width:170px;height:184px;transform:translate3d(-400px,-400px,0);will-change:transform;pointer-events:none}
 .khammas .ks{position:absolute;inset:0;background:url(../assets/khammas.webp) 0 0/1360px 2024px no-repeat;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28));border-radius:12px}
 .khammas .ks:focus-visible{outline:3px solid var(--acc,#0b0c10);outline-offset:4px}
 .khammas .kb{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;width:max-content;max-width:min(260px,calc(100vw - 24px));padding:11px 15px;border-radius:16px;background:var(--bg,#fff);color:var(--text,#0b0c10);border:1px solid var(--line,rgba(0,0,0,.2));box-shadow:0 10px 30px rgba(0,0,0,.22);font:600 14px/1.4 var(--b,system-ui,sans-serif);text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}
 .khammas .kb.o{opacity:1;visibility:visible}
 .khammas.bl .kb{left:0;transform:none}.khammas.br .kb{left:auto;right:0;transform:none}
 .khammas.bd .kb{bottom:auto;top:100%;margin:2px 0 0}
+@media (hover:hover) and (pointer:fine){.khammas{display:block}}
 @media print{.khammas{display:none!important}}
 </style>
 <div class="khammas" id="khammas"><div class="ks" role="button" tabindex="0"></div><div class="kb" role="status" aria-live="polite"></div></div>
 <script>
 (function(){
-  var el=document.getElementById('khammas');if(!el)return;
+  var el=document.getElementById('khammas');if(!el||!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   var spr=el.querySelector('.ks'),bub=el.querySelector('.kb');
   var SIZE=window.innerWidth<600?120:170; /* medium size: change this number to resize */
   var L=(document.documentElement.lang||'en').slice(0,2);

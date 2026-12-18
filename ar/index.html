@@ -626,5 +626,157 @@ function openMail(h){var left=false;function b(){left=true}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a)return;e.preventDefault();openMail(a.getAttribute('href'))});
 })();
 </script>
+<!-- Khammas: smart guide mascot (follows the mouse, knows every section) -->
+<style>
+.khammas{position:fixed;left:0;top:0;z-index:90;width:170px;height:184px;transform:translate3d(-400px,-400px,0);will-change:transform;pointer-events:none}
+.khammas .ks{position:absolute;inset:0;background:url(../assets/khammas.webp) 0 0/1360px 2024px no-repeat;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28));border-radius:12px}
+.khammas .ks:focus-visible{outline:3px solid var(--acc,#0b0c10);outline-offset:4px}
+.khammas .kb{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;width:max-content;max-width:min(260px,calc(100vw - 24px));padding:11px 15px;border-radius:16px;background:var(--bg,#fff);color:var(--text,#0b0c10);border:1px solid var(--line,rgba(0,0,0,.2));box-shadow:0 10px 30px rgba(0,0,0,.22);font:600 14px/1.4 var(--b,system-ui,sans-serif);text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}
+.khammas .kb.o{opacity:1;visibility:visible}
+.khammas.bl .kb{left:0;transform:none}.khammas.br .kb{left:auto;right:0;transform:none}
+.khammas.bd .kb{bottom:auto;top:100%;margin:2px 0 0}
+@media print{.khammas{display:none!important}}
+</style>
+<div class="khammas" id="khammas"><div class="ks" role="button" tabindex="0"></div><div class="kb" role="status" aria-live="polite"></div></div>
+<script>
+(function(){
+  var el=document.getElementById('khammas');if(!el)return;
+  var spr=el.querySelector('.ks'),bub=el.querySelector('.kb');
+  var SIZE=window.innerWidth<600?120:170; /* medium size: change this number to resize */
+  var L=(document.documentElement.lang||'en').slice(0,2);
+  var TX={
+  en:{n:'Khammas, your guide',gm:'Good morning!',ga:'Good afternoon!',ge:'Good evening!',
+    s:{home:'I’m Khammas, your guide. Click me and I’ll show you around.',about:'This is Hsayni, a web developer from Nador who turns ideas into useful, beautiful websites.',expertise:'His toolkit: HTML, JavaScript, React, PHP, MySQL, Figma, SEO and more.',services:'Three ways he can help: websites & web apps, UI/UX design, and SEO & performance.',process:'A simple process: Discover, Design, Build, Launch.',projects:'Two products he founded, AIReadily and TryEnglishTest, plus more web apps below.',communication:'Arabic natively, English fluently and French at an intermediate level.',education:'A Bachelor’s degree in Philosophy from Moulay Ismail University, Meknes.',faq:'Good things to know! Tap any question to read its answer.',contact:'Ready? Send a message or chat on WhatsApp. He replies in Arabic, English or French.'},
+    h:{p1:'AIReadily: one-to-one English speaking practice over video.',p2:'TryEnglishTest: meet Taziri, the Moroccan AI tutor for voice practice.',svc:'Interested? Use “Request a quote” and tell him about your project.',faq:'Tap a question to open its answer.',quote:'Great idea! Send a short brief and he’ll reply with a clear quote.',goc:'Let’s talk! Contact him here.',gop:'Good call, the projects are worth a look.',mail:'He answers emails in Arabic, English or French.',wa:'WhatsApp is the fastest way to reach him.',lang:'The site speaks Arabic, English and French.',th:'Light or dark, pick what’s easiest on your eyes.',li:'Connect with Hsayni on LinkedIn.',gh:'See his code on GitHub.',form:'Tell him your name, email and what you have in mind.'},
+    idle:'Need a guide? Click me and I’ll show you around.',end:'That’s everything! Send him a message, he’ll be happy to hear from you.',back:'Come back! 🥺'},
+  fr:{n:'Khammas, votre guide',gm:'Bonjour !',ga:'Bon après-midi !',ge:'Bonsoir !',
+    s:{home:'Je suis Khammas, votre guide. Cliquez sur moi et je vous fais visiter.',about:'Voici Hsayni, développeur web de Nador : il transforme les idées en sites utiles et soignés.',expertise:'Sa boîte à outils : HTML, JavaScript, React, PHP, MySQL, Figma, SEO et plus.',services:'Trois façons d’aider : sites et applications web, design UI/UX, SEO et performance.',process:'Un processus simple : Découvrir, Concevoir, Construire, Lancer.',projects:'Deux produits qu’il a fondés, AIReadily et TryEnglishTest, plus d’autres applications web.',communication:'Arabe langue maternelle, anglais courant, français intermédiaire.',education:'Licence de philosophie à l’Université Moulay Ismail de Meknès.',faq:'Bon à savoir ! Touchez une question pour lire la réponse.',contact:'Prêt ? Envoyez un message ou écrivez sur WhatsApp : il répond en arabe, anglais ou français.'},
+    h:{p1:'AIReadily : pratique de l’anglais oral en tête-à-tête par vidéo.',p2:'TryEnglishTest : découvrez Taziri, le tuteur IA marocain pour parler à voix haute.',svc:'Intéressé ? Cliquez sur « Demander un devis » et décrivez votre projet.',faq:'Touchez une question pour voir la réponse.',quote:'Bonne idée ! Envoyez un court brief, il répond avec un devis clair.',goc:'Parlons-en ! Contactez-le ici.',gop:'Bon réflexe, les projets valent le détour.',mail:'Il répond aux e-mails en arabe, en anglais ou en français.',wa:'WhatsApp est le moyen le plus rapide de le joindre.',lang:'Le site parle arabe, anglais et français.',th:'Clair ou sombre : choisissez ce qui repose le mieux vos yeux.',li:'Retrouvez Hsayni sur LinkedIn.',gh:'Découvrez son code sur GitHub.',form:'Indiquez votre nom, votre e-mail et ce que vous avez en tête.'},
+    idle:'Besoin d’un guide ? Cliquez sur moi et je vous fais visiter.',end:'C’est tout ! Envoyez-lui un message, il sera ravi de vous lire.',back:'Revenez ! 🥺'},
+  ar:{n:'الخمّاس، دليلك',gm:'صباح الخير!',ga:'مساء الخير!',ge:'مساء الخير!',
+    s:{home:'أنا الخمّاس، دليلك هنا. اضغط عليّ وسأجول بك في الموقع.',about:'هذا احسايني، مطوّر ويب من الناظور يحوّل الأفكار إلى مواقع مفيدة وجميلة.',expertise:'أدواته: HTML وJavaScript وReact وPHP وMySQL وFigma وSEO وغيرها.',services:'ثلاث خدمات: مواقع وتطبيقات ويب، تصميم UI/UX، وتحسين SEO والأداء.',process:'طريقة عمل بسيطة: اكتشاف، تصميم، بناء، ثم إطلاق.',projects:'منتجان أسّسهما: AIReadily وTryEnglishTest، وتطبيقات ويب أخرى أسفلهما.',communication:'العربية لغته الأم، والإنجليزية بطلاقة، والفرنسية بمستوى متوسط.',education:'إجازة في الفلسفة من جامعة مولاي إسماعيل بمكناس.',faq:'أسئلة مفيدة! اضغط على أي سؤال لتقرأ جوابه.',contact:'جاهز؟ أرسل رسالة أو راسله عبر واتساب، وسيرد بالعربية أو الإنجليزية أو الفرنسية.'},
+    h:{p1:'AIReadily: تدريب على التحدث بالإنجليزية وجهاً لوجه عبر الفيديو.',p2:'TryEnglishTest: تعرّف على تازيري، مدرّس الذكاء الاصطناعي المغربي للتدريب الصوتي.',svc:'أعجبك شيء؟ اضغط «اطلب عرض سعر» وأخبره عن مشروعك.',faq:'اضغط على سؤال ليظهر جوابه.',quote:'فكرة رائعة! أرسل وصفاً موجزاً وسيرد بعرض سعر واضح.',goc:'هيا نتحدث! تواصل معه من هنا.',gop:'اختيار جيد، المشاريع تستحق المشاهدة.',mail:'يرد على الرسائل بالعربية والإنجليزية والفرنسية.',wa:'واتساب هو أسرع طريق للتواصل معه.',lang:'الموقع متاح بالعربية والإنجليزية والفرنسية.',th:'فاتح أو داكن، اختر ما يريح عينيك.',li:'تابع احسايني على لينكدإن.',gh:'اطّلع على أكواده في GitHub.',form:'اكتب اسمك وبريدك وما يدور في ذهنك.'},
+    idle:'تحتاج دليلاً؟ اضغط عليّ وسأجول بك في الموقع.',end:'هذا كل شيء! أرسل له رسالة وسيسعد بالتواصل معك.',back:'ارجع! 🥺'}
+  };
+  var t=TX[L]||TX.en;
+  var ORDER=['home','about','expertise','services','process','projects','communication','education','faq','contact'];
+  var ANIM={home:'wave',about:'wave',expertise:'thumbs',services:'thumbs',process:'think',projects:'thumbs',communication:'wave',education:'think',faq:'think',contact:'wave'};
+  var HOVER=[['.p1','p1','thumbs'],['.p2','p2','thumbs'],['.mw li','mw'],['.svc','svc'],['.fq summary','faq'],['.quote .btn','quote','thumbs'],['a[href="#contact"]','goc'],['a[href="#projects"]','gop'],['a[href^="mailto"]','mail'],['.wa','wa','wave'],['.lang a','lang'],['#th','th'],['a[href*="linkedin"]','li'],['a[href*="github.com"]','gh']];
+  var AC={wave:[3,6,155],jump:[4,7,115],sad:[5,8,155],thumbs:[6,6,170],think:[7,6,150]};
+  var mm=window.matchMedia?matchMedia:function(){return{matches:false}};
+  var reduce=mm('(prefers-reduced-motion:reduce)').matches,coarse=mm('(pointer:coarse)').matches;
+  var W=SIZE,H=Math.round(W*208/192),x,y,mx=null,my=null,moving=false,last=performance.now(),act=null;
+  var nextJump=last+rnd(18000,30000),lastMove=last,idleDone=false,leftAt=0,bt,lastSpeak=0,cur=-1,seen={},pend,hoverKey='',hoverAt=0;
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function clx(v){return Math.max(0,Math.min(innerWidth-W,v))}
+  function cly(v){return Math.max(0,Math.min(innerHeight-H,v))}
+  function frame(c,r){spr.style.backgroundPosition='-'+(c*W)+'px -'+(r*H)+'px'}
+  function speak(m){
+    bub.textContent=m;bub.classList.add('o');lastSpeak=performance.now();clearTimeout(bt);
+    bt=setTimeout(function(){bub.classList.remove('o')},Math.min(9000,2800+m.length*55));
+  }
+  function play(n,m){
+    if(m)speak(m);
+    if(reduce)return;
+    var a=AC[n];act={r:a[0],c:a[1],ms:a[2],s:performance.now()};moving=false;
+  }
+  function render(){
+    el.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(y)+'px,0)';
+    var c=el.classList;c.toggle('bd',y<110);c.toggle('bl',x<70);c.toggle('br',x+W>innerWidth-70);
+  }
+  /* sections: which one is on screen? */
+  function secs(){return ORDER.map(function(id){return document.getElementById(id)})}
+  function current(){
+    var s=secs(),line=innerHeight*.4,idx=0;
+    for(var i=0;i<s.length;i++){if(s[i]&&s[i].getBoundingClientRect().top<=line)idx=i}
+    return idx;
+  }
+  function onScroll(){
+    var i=current();if(i===cur)return;cur=i;clearTimeout(pend);
+    if(seen[ORDER[i]]||i===0)return;
+    pend=setTimeout(function(){
+      if(current()!==i||seen[ORDER[i]])return;
+      seen[ORDER[i]]=1;play(ANIM[ORDER[i]],t.s[ORDER[i]]);
+    },700);
+  }
+  var tick_s=false;
+  addEventListener('scroll',function(){if(tick_s)return;tick_s=true;requestAnimationFrame(function(){tick_s=false;onScroll()})},{passive:true});
+  /* click = guided tour to the next section */
+  function guide(){
+    var s=secs(),i=current(),n=i+1;
+    if(n>=s.length){play('thumbs',t.end);return}
+    var target=s[n];if(!target)return;
+    seen[ORDER[n]]=1;
+    target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    play('jump');
+    setTimeout(function(){speak(t.s[ORDER[n]])},650);
+  }
+  spr.addEventListener('click',guide);
+  spr.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();guide()}});
+  spr.setAttribute('aria-label',t.n);
+  /* hover / focus hints */
+  function hint(target,focus){
+    var now=performance.now(),key,anim;
+    if(focus){key='form'}
+    else{
+      for(var i=0;i<HOVER.length;i++){var m=target.closest(HOVER[i][0]);if(m){key=HOVER[i][1];anim=HOVER[i][2];target=m;break}}
+    }
+    if(!key)return;
+    if(key===hoverKey&&now-hoverAt<15000)return;
+    if(now-lastSpeak<3200)return;
+    var msg=t.h[key];
+    if(key==='mw'){var h4=target.querySelector('h4'),p=target.querySelector('p');msg=(h4?h4.textContent:'')+(p?': '+p.textContent:'')}
+    hoverKey=key;hoverAt=now;
+    if(anim)play(anim,msg);else speak(msg);
+  }
+  document.addEventListener('pointerover',function(e){if(e.pointerType==='touch'||!e.target.closest||el.contains(e.target))return;hint(e.target,false)});
+  document.addEventListener('focusin',function(e){var f=e.target;if(f&&f.matches&&f.matches('#contact input,#contact textarea'))hint(f,true)});
+  /* pointer tracking */
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;lastMove=performance.now();idleDone=false;leftAt=0},{passive:true});
+  document.documentElement.addEventListener('mouseleave',function(){if(!coarse){mx=null;leftAt=performance.now()}});
+  addEventListener('resize',function(){x=clx(x);y=cly(y)});
+  /* main loop */
+  function tick(now){
+    var dt=Math.min(.06,(now-last)/1000);last=now;
+    if(act){
+      var n=Math.floor((now-act.s)/act.ms);
+      if(n<act.c){frame(n,act.r);render();requestAnimationFrame(tick);return}
+      act=null;
+    }
+    var cx=x+W/2,cy=y+H/2,gx=0,gy=0,d=0,has=mx!==null;
+    if(has){gx=mx-cx;gy=my-cy;d=Math.hypot(gx,gy)}
+    if(!reduce&&!idleDone&&now-lastMove>25000){idleDone=true;play('think',t.idle)}
+    else if(!reduce&&leftAt&&now-leftAt>6000){leftAt=0;play('sad',t.back)}
+    else if(!reduce&&now>=nextJump){nextJump=now+rnd(20000,40000);play('jump')}
+    if(act){frame(0,act.r);render();requestAnimationFrame(tick);return}
+    if(!reduce&&has){
+      if(d>W*.75+70)moving=true;
+      if(d<W*.75+30)moving=false;
+    }else moving=false;
+    if(moving){
+      var dl=d;
+      if(dl>3){
+        var s=Math.min(dl,dt*210*W/156),nx=clx(x+gx/dl*s),ny=cly(y+gy/dl*s),mv=Math.hypot(nx-x,ny-y);
+        x=nx;y=ny;
+        if(mv>.1){frame(Math.floor(now/110)%8,gx>=0?1:2);render();requestAnimationFrame(tick);return}
+      }
+      moving=false;
+    }
+    if(has&&!reduce&&now%5200>1000){
+      var k=(Math.round(Math.atan2(gx,-gy)*8/Math.PI)+16)%16;frame(k%8,9+(k>>3));
+    }else frame(Math.floor(now/165%22)===4?5:0,0);
+    render();requestAnimationFrame(tick);
+  }
+  el.style.width=W+'px';el.style.height=H+'px';spr.style.backgroundSize=(W*8)+'px '+(H*11)+'px';
+  x=clx(innerWidth-W-90);y=cly(innerHeight-H-12);frame(0,0);render();onScroll();
+  var greeted=false;try{greeted=sessionStorage.getItem('khammas.hi')==='1'}catch(e){}
+  setTimeout(function(){
+    var hr=new Date().getHours(),g=hr<12?t.gm:(hr<18?t.ga:t.ge);
+    if(greeted){play('wave');return}
+    play('wave',g+' '+t.s.home);try{sessionStorage.setItem('khammas.hi','1')}catch(e){}
+  },900);
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>

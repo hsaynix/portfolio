@@ -1,0 +1,3 @@
+Version 1.0.0 - 2026-12-18
+  - Initial release: English, French and Arabic (RTL) pages, light/dark mode,
+    SEO meta tags, hreflang, sitemap.xml, robots.txt.

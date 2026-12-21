@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentation | Hsayni Portfolio</title>
+<style>body{font:16px/1.7 system-ui,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#0b0c10}
+code,pre{background:#f0f0ea;border-radius:6px;padding:2px 6px}pre{padding:14px;overflow:auto}h1,h2{line-height:1.2}h2{margin-top:2em;border-bottom:1px solid #ddd;padding-bottom:6px}</style></head>
+<body>
+<h1>Hsayni Portfolio — Documentation</h1>
+<p>A responsive, multilingual (English / French / Arabic RTL) personal portfolio template. Pure HTML, CSS and a few lines of JavaScript. No build step, no dependencies.</p>
+
+<h2>1. Package structure</h2>
+<pre>portfolio/
+  index.html        English  (/)
+  fr/index.html     French   (/fr/)
+  ar/index.html     Arabic   (/ar/, right-to-left)
+  assets/           images (logo, profile, project previews, og-image)
+  robots.txt
+  sitemap.xml
+  Documentation/
+    index.html      this file
+  README.md
+  LICENSE-CREDITS.txt
+  CHANGELOG.txt</pre>
+
+<h2>2. Quick start</h2>
+<p>This ZIP already contains the website files at its root. Extract it, then upload the package contents (not the ZIP file itself and not an extra enclosing folder) to your static host. To preview locally, open <code>index.html</code> or run the local preview command in <code>README.md</code>.</p>
+
+<h2>3. Set your domain</h2>
+<p>The included pages are already configured for GitHub Pages at <code>https://hsaynix.github.io/portfolio/</code>. If you publish to a different domain or project path, update the canonical, hreflang, Open Graph, Twitter, and JSON-LD URLs in all three HTML files, plus the URLs in <code>sitemap.xml</code> and <code>robots.txt</code>. Keep the trailing slash and the correct project path where applicable. After publishing, submit the sitemap URL (for this package: <code>https://hsaynix.github.io/portfolio/sitemap.xml</code>) in Google Search Console.</p>
+
+<h2>4. Edit content</h2>
+<p>Open each language file and edit the text directly. Each page keeps its own copy of the content, so update all three languages. Personal details (name, email, phone, social links) also appear in the JSON-LD block in the <code>&lt;head&gt;</code> of every page.</p>
+
+<h2>5. Replace images</h2>
+<p>Replace the files in <code>assets/</code> keeping the same file names: <code>profile.webp</code> (760×1013), <code>logo.webp</code> (96×96), <code>aireadily.webp</code> (838×508), <code>tryenglishtest.webp</code> (1000×523), <code>og-image.jpg</code> (1200×630, social share image).</p>
+
+<h2>6. Colors and theme</h2>
+<p>Colors are CSS variables at the top of the <code>&lt;style&gt;</code> block (<code>--blue</code> is the lime accent, <code>--ink</code>, <code>--bg</code>, …). Light/dark mode follows the visitor's system setting and can be toggled with the header button; the choice is saved in <code>localStorage</code>.</p>
+
+<h2>7. Fonts</h2>
+<p>Syne, Inter and Cairo (Arabic) are loaded from Google Fonts, so an internet connection is needed. See <code>LICENSE-CREDITS.txt</code>.</p>
+
+<h2>8. Support</h2>
+<p>Contact: hsayniabdelaziz@gmail.com</p>
+</body></html>

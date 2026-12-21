@@ -1,0 +1,14 @@
+﻿CREDITS
+-------
+Fonts (loaded from Google Fonts, SIL Open Font License 1.1):
+  - Syne   https://fonts.google.com/specimen/Syne
+  - Inter  https://fonts.google.com/specimen/Inter
+  - Cairo  https://fonts.google.com/specimen/Cairo
+
+Images (in assets/):
+  - profile.webp, logo.webp, og-image.jpg, aireadily.webp, tryenglishtest.webp
+    Created by / owned by the author (Hsayni Abdelaziz).
+    (Edit this section if any image comes from another source, and list its license.)
+
+Code:
+  All HTML, CSS and JavaScript written by the author. No third-party libraries are bundled.
